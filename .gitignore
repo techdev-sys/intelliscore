@@ -18,12 +18,10 @@ Thumbs.db
 .env
 .env.*
 
-# Large generated datasets (people.sqlite is ~185 MB, over GitHub's 100 MB limit)
-data/**
-!data/**/
-!data/splits/README.txt
-!data/synthetic/manifest.json
-
 # Large generated outputs
 artifacts/scored_labelled.csv
 artifacts/audit_log.jsonl
+
+# Stored compressed in git as people.sqlite.gz (raw file exceeds GitHub 100 MB limit).
+# Restore with: gunzip -k data/synthetic/people.sqlite.gz
+data/synthetic/people.sqlite
