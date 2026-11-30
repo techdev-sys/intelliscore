@@ -1,0 +1,2347 @@
+{
+  "splits": {
+    "calibration": {
+      "n": 2721,
+      "mode_a": {
+        "roc_auc": 0.759282784234742,
+        "pr_auc_default": 0.365906994453937,
+        "default_base_rate": 0.13524439544285188,
+        "gini": 0.5185655684694841,
+        "ks": 0.39606007132430393,
+        "calibration": {
+          "brier": 0.10248643614686075,
+          "ece": 0.00953814515904788,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 272,
+              "mean_predicted_repay": 0.5916,
+              "observed_repay": 0.614
+            },
+            {
+              "bin": 1,
+              "n": 272,
+              "mean_predicted_repay": 0.7472,
+              "observed_repay": 0.7426
+            },
+            {
+              "bin": 2,
+              "n": 272,
+              "mean_predicted_repay": 0.8118,
+              "observed_repay": 0.7941
+            },
+            {
+              "bin": 3,
+              "n": 272,
+              "mean_predicted_repay": 0.855,
+              "observed_repay": 0.8493
+            },
+            {
+              "bin": 4,
+              "n": 272,
+              "mean_predicted_repay": 0.8892,
+              "observed_repay": 0.9007
+            },
+            {
+              "bin": 5,
+              "n": 272,
+              "mean_predicted_repay": 0.9142,
+              "observed_repay": 0.9118
+            },
+            {
+              "bin": 6,
+              "n": 272,
+              "mean_predicted_repay": 0.9349,
+              "observed_repay": 0.9338
+            },
+            {
+              "bin": 7,
+              "n": 272,
+              "mean_predicted_repay": 0.9523,
+              "observed_repay": 0.9632
+            },
+            {
+              "bin": 8,
+              "n": 272,
+              "mean_predicted_repay": 0.9685,
+              "observed_repay": 0.9522
+            },
+            {
+              "bin": 9,
+              "n": 273,
+              "mean_predicted_repay": 0.9825,
+              "observed_repay": 0.9853
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 927,
+            "observed_default_rate": 0.2697,
+            "mean_predicted_default": 0.2679
+          },
+          {
+            "band": "538-550",
+            "n": 400,
+            "observed_default_rate": 0.115,
+            "mean_predicted_default": 0.1226
+          },
+          {
+            "band": "551-566",
+            "n": 513,
+            "observed_default_rate": 0.0799,
+            "mean_predicted_default": 0.0791
+          },
+          {
+            "band": "567-599",
+            "n": 708,
+            "observed_default_rate": 0.0424,
+            "mean_predicted_default": 0.0388
+          },
+          {
+            "band": "600-850",
+            "n": 173,
+            "observed_default_rate": 0.0058,
+            "mean_predicted_default": 0.0147
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.323,
+            "precision_repay": 0.9647,
+            "recall_repayers": 0.3604,
+            "default_rate": 0.0353
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.3352,
+            "precision_default": 0.2719,
+            "recall_defaulters": 0.6739
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 260,
+            "share": 0.0956,
+            "default_rate": 0.0231,
+            "share_of_all_defaults": 0.0163
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 1539,
+            "share": 0.5656,
+            "default_rate": 0.128,
+            "share_of_all_defaults": 0.5353
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 922,
+            "share": 0.3388,
+            "default_rate": 0.179,
+            "share_of_all_defaults": 0.4484
+          }
+        ]
+      },
+      "mode_b": {
+        "roc_auc": 0.7912158853637354,
+        "pr_auc_default": 0.446242841369997,
+        "default_base_rate": 0.13524439544285188,
+        "gini": 0.5824317707274709,
+        "ks": 0.43411625307193413,
+        "calibration": {
+          "brier": 0.09573289006948471,
+          "ece": 0.013212442639030885,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 272,
+              "mean_predicted_repay": 0.5241,
+              "observed_repay": 0.511
+            },
+            {
+              "bin": 1,
+              "n": 272,
+              "mean_predicted_repay": 0.7322,
+              "observed_repay": 0.7316
+            },
+            {
+              "bin": 2,
+              "n": 272,
+              "mean_predicted_repay": 0.8167,
+              "observed_repay": 0.8566
+            },
+            {
+              "bin": 3,
+              "n": 272,
+              "mean_predicted_repay": 0.87,
+              "observed_repay": 0.8787
+            },
+            {
+              "bin": 4,
+              "n": 272,
+              "mean_predicted_repay": 0.9044,
+              "observed_repay": 0.9191
+            },
+            {
+              "bin": 5,
+              "n": 272,
+              "mean_predicted_repay": 0.927,
+              "observed_repay": 0.8934
+            },
+            {
+              "bin": 6,
+              "n": 272,
+              "mean_predicted_repay": 0.9461,
+              "observed_repay": 0.9301
+            },
+            {
+              "bin": 7,
+              "n": 272,
+              "mean_predicted_repay": 0.9625,
+              "observed_repay": 0.9596
+            },
+            {
+              "bin": 8,
+              "n": 272,
+              "mean_predicted_repay": 0.976,
+              "observed_repay": 0.9779
+            },
+            {
+              "bin": 9,
+              "n": 273,
+              "mean_predicted_repay": 0.9881,
+              "observed_repay": 0.989
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 834,
+            "observed_default_rate": 0.2974,
+            "mean_predicted_default": 0.3056
+          },
+          {
+            "band": "538-550",
+            "n": 341,
+            "observed_default_rate": 0.1026,
+            "mean_predicted_default": 0.1223
+          },
+          {
+            "band": "551-566",
+            "n": 499,
+            "observed_default_rate": 0.0982,
+            "mean_predicted_default": 0.079
+          },
+          {
+            "band": "567-599",
+            "n": 727,
+            "observed_default_rate": 0.044,
+            "mean_predicted_default": 0.0384
+          },
+          {
+            "band": "600-850",
+            "n": 320,
+            "observed_default_rate": 0.0125,
+            "mean_predicted_default": 0.013
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.3848,
+            "precision_repay": 0.9656,
+            "recall_repayers": 0.4297,
+            "default_rate": 0.0344
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.3021,
+            "precision_default": 0.2993,
+            "recall_defaulters": 0.6685
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 338,
+            "share": 0.1242,
+            "default_rate": 0.0266,
+            "share_of_all_defaults": 0.0245
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 1537,
+            "share": 0.5649,
+            "default_rate": 0.1321,
+            "share_of_all_defaults": 0.5516
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 846,
+            "share": 0.3109,
+            "default_rate": 0.1844,
+            "share_of_all_defaults": 0.4239
+          }
+        ]
+      }
+    },
+    "holdout": {
+      "n": 2619,
+      "mode_a": {
+        "roc_auc": 0.7359280391243594,
+        "pr_auc_default": 0.31715068428049303,
+        "default_base_rate": 0.12943871706758306,
+        "gini": 0.4718560782487189,
+        "ks": 0.3565362521347617,
+        "calibration": {
+          "brier": 0.10171452240247114,
+          "ece": 0.015885977457599464,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 262,
+              "mean_predicted_repay": 0.6141,
+              "observed_repay": 0.6374
+            },
+            {
+              "bin": 1,
+              "n": 262,
+              "mean_predicted_repay": 0.7677,
+              "observed_repay": 0.7405
+            },
+            {
+              "bin": 2,
+              "n": 262,
+              "mean_predicted_repay": 0.8311,
+              "observed_repay": 0.8511
+            },
+            {
+              "bin": 3,
+              "n": 262,
+              "mean_predicted_repay": 0.8735,
+              "observed_repay": 0.855
+            },
+            {
+              "bin": 4,
+              "n": 261,
+              "mean_predicted_repay": 0.9024,
+              "observed_repay": 0.9004
+            },
+            {
+              "bin": 5,
+              "n": 262,
+              "mean_predicted_repay": 0.9241,
+              "observed_repay": 0.9008
+            },
+            {
+              "bin": 6,
+              "n": 262,
+              "mean_predicted_repay": 0.9417,
+              "observed_repay": 0.9427
+            },
+            {
+              "bin": 7,
+              "n": 262,
+              "mean_predicted_repay": 0.9566,
+              "observed_repay": 0.9618
+            },
+            {
+              "bin": 8,
+              "n": 262,
+              "mean_predicted_repay": 0.9705,
+              "observed_repay": 0.9504
+            },
+            {
+              "bin": 9,
+              "n": 262,
+              "mean_predicted_repay": 0.9836,
+              "observed_repay": 0.9656
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 767,
+            "observed_default_rate": 0.2595,
+            "mean_predicted_default": 0.2652
+          },
+          {
+            "band": "538-550",
+            "n": 377,
+            "observed_default_rate": 0.13,
+            "mean_predicted_default": 0.1222
+          },
+          {
+            "band": "551-566",
+            "n": 532,
+            "observed_default_rate": 0.0902,
+            "mean_predicted_default": 0.0788
+          },
+          {
+            "band": "567-599",
+            "n": 750,
+            "observed_default_rate": 0.0507,
+            "mean_predicted_default": 0.0389
+          },
+          {
+            "band": "600-850",
+            "n": 193,
+            "observed_default_rate": 0.0259,
+            "mean_predicted_default": 0.0146
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.3601,
+            "precision_repay": 0.9544,
+            "recall_repayers": 0.3947,
+            "default_rate": 0.0456
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.2887,
+            "precision_default": 0.2619,
+            "recall_defaulters": 0.5841
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 315,
+            "share": 0.1203,
+            "default_rate": 0.0413,
+            "share_of_all_defaults": 0.0383
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 1545,
+            "share": 0.5899,
+            "default_rate": 0.123,
+            "share_of_all_defaults": 0.5605
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 759,
+            "share": 0.2898,
+            "default_rate": 0.1792,
+            "share_of_all_defaults": 0.4012
+          }
+        ]
+      },
+      "mode_b": {
+        "roc_auc": 0.7835196398074833,
+        "pr_auc_default": 0.41153920985411935,
+        "default_base_rate": 0.12943871706758306,
+        "gini": 0.5670392796149666,
+        "ks": 0.43068622884645236,
+        "calibration": {
+          "brier": 0.09425640106201172,
+          "ece": 0.01842475900125668,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 262,
+              "mean_predicted_repay": 0.5567,
+              "observed_repay": 0.5382
+            },
+            {
+              "bin": 1,
+              "n": 262,
+              "mean_predicted_repay": 0.767,
+              "observed_repay": 0.7901
+            },
+            {
+              "bin": 2,
+              "n": 262,
+              "mean_predicted_repay": 0.8433,
+              "observed_repay": 0.8359
+            },
+            {
+              "bin": 3,
+              "n": 262,
+              "mean_predicted_repay": 0.8869,
+              "observed_repay": 0.8397
+            },
+            {
+              "bin": 4,
+              "n": 261,
+              "mean_predicted_repay": 0.9131,
+              "observed_repay": 0.8966
+            },
+            {
+              "bin": 5,
+              "n": 262,
+              "mean_predicted_repay": 0.934,
+              "observed_repay": 0.9237
+            },
+            {
+              "bin": 6,
+              "n": 262,
+              "mean_predicted_repay": 0.9517,
+              "observed_repay": 0.9733
+            },
+            {
+              "bin": 7,
+              "n": 262,
+              "mean_predicted_repay": 0.9677,
+              "observed_repay": 0.9733
+            },
+            {
+              "bin": 8,
+              "n": 262,
+              "mean_predicted_repay": 0.9792,
+              "observed_repay": 0.9618
+            },
+            {
+              "bin": 9,
+              "n": 262,
+              "mean_predicted_repay": 0.9899,
+              "observed_repay": 0.9733
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 686,
+            "observed_default_rate": 0.3003,
+            "mean_predicted_default": 0.2978
+          },
+          {
+            "band": "538-550",
+            "n": 356,
+            "observed_default_rate": 0.1517,
+            "mean_predicted_default": 0.1208
+          },
+          {
+            "band": "551-566",
+            "n": 489,
+            "observed_default_rate": 0.0941,
+            "mean_predicted_default": 0.0782
+          },
+          {
+            "band": "567-599",
+            "n": 716,
+            "observed_default_rate": 0.0335,
+            "mean_predicted_default": 0.0377
+          },
+          {
+            "band": "600-850",
+            "n": 372,
+            "observed_default_rate": 0.0242,
+            "mean_predicted_default": 0.0123
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.415,
+            "precision_repay": 0.9696,
+            "recall_repayers": 0.4623,
+            "default_rate": 0.0304
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.2585,
+            "precision_default": 0.3013,
+            "recall_defaulters": 0.6018
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 393,
+            "share": 0.1501,
+            "default_rate": 0.0305,
+            "share_of_all_defaults": 0.0354
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 1537,
+            "share": 0.5869,
+            "default_rate": 0.1288,
+            "share_of_all_defaults": 0.5841
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 689,
+            "share": 0.2631,
+            "default_rate": 0.1872,
+            "share_of_all_defaults": 0.3805
+          }
+        ]
+      }
+    },
+    "monitoring": {
+      "n": 1402,
+      "mode_a": {
+        "roc_auc": 0.775815038563795,
+        "pr_auc_default": 0.4981008470621334,
+        "default_base_rate": 0.19115549215406563,
+        "gini": 0.5516300771275899,
+        "ks": 0.42825554765853274,
+        "calibration": {
+          "brier": 0.13001568739621305,
+          "ece": 0.050237715001961336,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 141,
+              "mean_predicted_repay": 0.5625,
+              "observed_repay": 0.383
+            },
+            {
+              "bin": 1,
+              "n": 140,
+              "mean_predicted_repay": 0.7309,
+              "observed_repay": 0.6286
+            },
+            {
+              "bin": 2,
+              "n": 140,
+              "mean_predicted_repay": 0.8054,
+              "observed_repay": 0.7786
+            },
+            {
+              "bin": 3,
+              "n": 140,
+              "mean_predicted_repay": 0.852,
+              "observed_repay": 0.8286
+            },
+            {
+              "bin": 4,
+              "n": 140,
+              "mean_predicted_repay": 0.8886,
+              "observed_repay": 0.8714
+            },
+            {
+              "bin": 5,
+              "n": 140,
+              "mean_predicted_repay": 0.9154,
+              "observed_repay": 0.8714
+            },
+            {
+              "bin": 6,
+              "n": 140,
+              "mean_predicted_repay": 0.9354,
+              "observed_repay": 0.9
+            },
+            {
+              "bin": 7,
+              "n": 140,
+              "mean_predicted_repay": 0.9526,
+              "observed_repay": 0.9071
+            },
+            {
+              "bin": 8,
+              "n": 140,
+              "mean_predicted_repay": 0.9678,
+              "observed_repay": 0.95
+            },
+            {
+              "bin": 9,
+              "n": 141,
+              "mean_predicted_repay": 0.9814,
+              "observed_repay": 0.9716
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 485,
+            "observed_default_rate": 0.3794,
+            "mean_predicted_default": 0.2819
+          },
+          {
+            "band": "538-550",
+            "n": 195,
+            "observed_default_rate": 0.1231,
+            "mean_predicted_default": 0.1237
+          },
+          {
+            "band": "551-566",
+            "n": 274,
+            "observed_default_rate": 0.1241,
+            "mean_predicted_default": 0.0781
+          },
+          {
+            "band": "567-599",
+            "n": 370,
+            "observed_default_rate": 0.0649,
+            "mean_predicted_default": 0.0381
+          },
+          {
+            "band": "600-850",
+            "n": 78,
+            "observed_default_rate": 0.0256,
+            "mean_predicted_default": 0.0155
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.3195,
+            "precision_repay": 0.942,
+            "recall_repayers": 0.3721,
+            "default_rate": 0.058
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.3417,
+            "precision_default": 0.3841,
+            "recall_defaulters": 0.6866
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 95,
+            "share": 0.0678,
+            "default_rate": 0.0211,
+            "share_of_all_defaults": 0.0075
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 863,
+            "share": 0.6155,
+            "default_rate": 0.1657,
+            "share_of_all_defaults": 0.5336
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 444,
+            "share": 0.3167,
+            "default_rate": 0.277,
+            "share_of_all_defaults": 0.459
+          }
+        ]
+      },
+      "mode_b": {
+        "roc_auc": 0.8248259364552898,
+        "pr_auc_default": 0.5708149567075333,
+        "default_base_rate": 0.19115549215406563,
+        "gini": 0.6496518729105796,
+        "ks": 0.513872436758009,
+        "calibration": {
+          "brier": 0.11915741115808487,
+          "ece": 0.047486404507034334,
+          "curve": [
+            {
+              "bin": 0,
+              "n": 141,
+              "mean_predicted_repay": 0.4777,
+              "observed_repay": 0.3475
+            },
+            {
+              "bin": 1,
+              "n": 140,
+              "mean_predicted_repay": 0.7138,
+              "observed_repay": 0.6071
+            },
+            {
+              "bin": 2,
+              "n": 140,
+              "mean_predicted_repay": 0.8064,
+              "observed_repay": 0.7071
+            },
+            {
+              "bin": 3,
+              "n": 140,
+              "mean_predicted_repay": 0.8611,
+              "observed_repay": 0.8286
+            },
+            {
+              "bin": 4,
+              "n": 140,
+              "mean_predicted_repay": 0.8978,
+              "observed_repay": 0.8786
+            },
+            {
+              "bin": 5,
+              "n": 140,
+              "mean_predicted_repay": 0.9232,
+              "observed_repay": 0.8929
+            },
+            {
+              "bin": 6,
+              "n": 140,
+              "mean_predicted_repay": 0.9453,
+              "observed_repay": 0.9071
+            },
+            {
+              "bin": 7,
+              "n": 140,
+              "mean_predicted_repay": 0.9624,
+              "observed_repay": 0.9643
+            },
+            {
+              "bin": 8,
+              "n": 140,
+              "mean_predicted_repay": 0.9744,
+              "observed_repay": 0.9643
+            },
+            {
+              "bin": 9,
+              "n": 141,
+              "mean_predicted_repay": 0.9868,
+              "observed_repay": 0.9929
+            }
+          ]
+        },
+        "score_bands": [
+          {
+            "band": "300-537",
+            "n": 462,
+            "observed_default_rate": 0.4307,
+            "mean_predicted_default": 0.3185
+          },
+          {
+            "band": "538-550",
+            "n": 181,
+            "observed_default_rate": 0.1381,
+            "mean_predicted_default": 0.1211
+          },
+          {
+            "band": "551-566",
+            "n": 231,
+            "observed_default_rate": 0.1082,
+            "mean_predicted_default": 0.0791
+          },
+          {
+            "band": "567-599",
+            "n": 382,
+            "observed_default_rate": 0.0445,
+            "mean_predicted_default": 0.0375
+          },
+          {
+            "band": "600-850",
+            "n": 146,
+            "observed_default_rate": 0.0137,
+            "mean_predicted_default": 0.0134
+          }
+        ],
+        "thresholds": {
+          "PD<=6% (score>=567)": {
+            "share": 0.3766,
+            "precision_repay": 0.964,
+            "recall_repayers": 0.4489,
+            "default_rate": 0.036
+          },
+          "PD>15% decline (score<538)": {
+            "share": 0.3281,
+            "precision_default": 0.4326,
+            "recall_defaulters": 0.7425
+          }
+        },
+        "routing": [
+          {
+            "routing": "AUTO_APPROVAL_ELIGIBLE",
+            "n": 133,
+            "share": 0.0949,
+            "default_rate": 0.0301,
+            "share_of_all_defaults": 0.0149
+          },
+          {
+            "routing": "MANUAL_REVIEW",
+            "n": 846,
+            "share": 0.6034,
+            "default_rate": 0.1655,
+            "share_of_all_defaults": 0.5224
+          },
+          {
+            "routing": "DECLINE_RECOMMENDED",
+            "n": 423,
+            "share": 0.3017,
+            "default_rate": 0.2931,
+            "share_of_all_defaults": 0.4627
+          }
+        ]
+      }
+    }
+  },
+  "score_stability_psi": {
+    "a": {
+      "holdout": 0.0112,
+      "monitoring": 0.0485
+    },
+    "b": {
+      "holdout": 0.0039,
+      "monitoring": 0.054
+    }
+  },
+  "shap_pillar_importance_by_quarter": {
+    "2023Q3": {
+      "affordability": 0.20409999787807465,
+      "data_quality": 0.021900000050663948,
+      "discipline": 0.7608000040054321,
+      "hunhu": 0.20559999346733093,
+      "identity": 0.13570000231266022,
+      "resilience": 0.2312999963760376,
+      "stability": 0.23250000178813934,
+      "supplementary": 0.002099999925121665
+    },
+    "2023Q4": {
+      "affordability": 0.2045000046491623,
+      "data_quality": 0.021900000050663948,
+      "discipline": 0.772599995136261,
+      "hunhu": 0.20909999310970306,
+      "identity": 0.13950000703334808,
+      "resilience": 0.23479999601840973,
+      "stability": 0.2370000034570694,
+      "supplementary": 0.002199999988079071
+    },
+    "2024Q1": {
+      "affordability": 0.2062000036239624,
+      "data_quality": 0.022099999710917473,
+      "discipline": 0.7659000158309937,
+      "hunhu": 0.2046000063419342,
+      "identity": 0.13840000331401825,
+      "resilience": 0.2387000024318695,
+      "stability": 0.23280000686645508,
+      "supplementary": 0.002099999925121665
+    },
+    "2024Q2": {
+      "affordability": 0.2011999934911728,
+      "data_quality": 0.02239999920129776,
+      "discipline": 0.7289000153541565,
+      "hunhu": 0.20350000262260437,
+      "identity": 0.13369999825954437,
+      "resilience": 0.18359999358654022,
+      "stability": 0.23109999299049377,
+      "supplementary": 0.002199999988079071
+    },
+    "2024Q3": {
+      "affordability": 0.20419999957084656,
+      "data_quality": 0.02290000021457672,
+      "discipline": 0.7300999760627747,
+      "hunhu": 0.1972000002861023,
+      "identity": 0.13840000331401825,
+      "resilience": 0.1875,
+      "stability": 0.23199999332427979,
+      "supplementary": 0.002300000051036477
+    },
+    "2024Q4": {
+      "affordability": 0.21289999783039093,
+      "data_quality": 0.023399999365210533,
+      "discipline": 0.7369999885559082,
+      "hunhu": 0.19699999690055847,
+      "identity": 0.13760000467300415,
+      "resilience": 0.1858000010251999,
+      "stability": 0.23739999532699585,
+      "supplementary": 0.002400000113993883
+    },
+    "2025Q1": {
+      "affordability": 0.2206999957561493,
+      "data_quality": 0.021900000050663948,
+      "discipline": 0.7574999928474426,
+      "hunhu": 0.20250000059604645,
+      "identity": 0.13910000026226044,
+      "resilience": 0.20569999516010284,
+      "stability": 0.23469999432563782,
+      "supplementary": 0.002400000113993883
+    },
+    "2025Q2": {
+      "affordability": 0.20430000126361847,
+      "data_quality": 0.02290000021457672,
+      "discipline": 0.7554000020027161,
+      "hunhu": 0.2054000049829483,
+      "identity": 0.13169999420642853,
+      "resilience": 0.21729999780654907,
+      "stability": 0.23909999430179596,
+      "supplementary": 0.002199999988079071
+    },
+    "2025Q3": {
+      "affordability": 0.210999995470047,
+      "data_quality": 0.022099999710917473,
+      "discipline": 0.7214999794960022,
+      "hunhu": 0.20329999923706055,
+      "identity": 0.1388999968767166,
+      "resilience": 0.21230000257492065,
+      "stability": 0.23170000314712524,
+      "supplementary": 0.002400000113993883
+    },
+    "2025Q4": {
+      "affordability": 0.21870000660419464,
+      "data_quality": 0.023499999195337296,
+      "discipline": 0.7509999871253967,
+      "hunhu": 0.21379999816417694,
+      "identity": 0.14980000257492065,
+      "resilience": 0.18230000138282776,
+      "stability": 0.24740000069141388,
+      "supplementary": 0.0026000000070780516
+    },
+    "2026Q1": {
+      "affordability": 0.21619999408721924,
+      "data_quality": 0.022099999710917473,
+      "discipline": 0.7351999878883362,
+      "hunhu": 0.20100000500679016,
+      "identity": 0.13590000569820404,
+      "resilience": 0.1873999983072281,
+      "stability": 0.23720000684261322,
+      "supplementary": 0.0027000000700354576
+    },
+    "2026Q2": {
+      "affordability": 0.22849999368190765,
+      "data_quality": 0.020899999886751175,
+      "discipline": 0.7427999973297119,
+      "hunhu": 0.17489999532699585,
+      "identity": 0.14579999446868896,
+      "resilience": 0.1873999983072281,
+      "stability": 0.26019999384880066,
+      "supplementary": 0.00279999990016222
+    }
+  },
+  "shap_rank_stability_spearman_vs_train": {
+    "2023Q3": 1.0,
+    "2023Q4": 1.0,
+    "2024Q1": 0.952,
+    "2024Q2": 0.929,
+    "2024Q3": 0.905,
+    "2024Q4": 0.905,
+    "2025Q1": 0.929,
+    "2025Q2": 1.0,
+    "2025Q3": 0.976,
+    "2025Q4": 0.905,
+    "2026Q1": 0.905,
+    "2026Q2": 0.929
+  },
+  "top_features_mean_abs_shap": {
+    "pillar_discipline": 0.55417,
+    "dti": 0.20074,
+    "pillar_stability": 0.16062,
+    "pillar_resilience": 0.12413,
+    "kyc_match_score": 0.11024,
+    "airtime_active_weeks": 0.10178,
+    "airtime_cadence": 0.09553,
+    "network_reliability": 0.09483,
+    "pillar_hunhu": 0.09209,
+    "income_floor_ratio": 0.08983,
+    "utility_missed_rate": 0.08858,
+    "network_stability": 0.05999,
+    "macro_adjusted_buffer": 0.05974,
+    "pillar_identity": 0.04,
+    "expense_buffer": 0.03358
+  },
+  "explanation_stability": {
+    "n_seeds": 5,
+    "n_applicants": 800,
+    "per_applicant_w_mean": 0.9613,
+    "per_applicant_w_p10": 0.9367,
+    "share_applicants_w_ge_threshold": 1.0,
+    "global_importance_w": 0.9835,
+    "top4_adverse_agreement_mean": 0.7234,
+    "threshold": 0.85
+  },
+  "drift": {
+    "holdout": {
+      "reference_version": "drift-synthetic-s7-n20000",
+      "thresholds": {
+        "psi_monitor": 0.1,
+        "psi_investigate": 0.25
+      },
+      "alerts": [],
+      "watch": [],
+      "context_shift": [
+        "macro_stress_index"
+      ],
+      "columns": [
+        {
+          "column": "macro_stress_index",
+          "n": 2619,
+          "psi": 5.4552,
+          "ks": 0.75,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "context"
+        },
+        {
+          "column": "utility_on_time_rate",
+          "n": 1546,
+          "psi": 0.0375,
+          "ks": 0.099,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.4097,
+          "status": "stable"
+        },
+        {
+          "column": "utility_missed_rate",
+          "n": 1546,
+          "psi": 0.0373,
+          "ks": 0.0869,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.4097,
+          "status": "stable"
+        },
+        {
+          "column": "utility_regularity",
+          "n": 1546,
+          "psi": 0.0203,
+          "ks": 0.0714,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.4097,
+          "status": "stable"
+        },
+        {
+          "column": "macro_adjusted_buffer",
+          "n": 2535,
+          "psi": 0.0186,
+          "ks": 0.0389,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_cv",
+          "n": 2535,
+          "psi": 0.0159,
+          "ks": 0.0311,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "loan_to_income",
+          "n": 2535,
+          "psi": 0.0141,
+          "ks": 0.0461,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "network_stability",
+          "n": 1563,
+          "psi": 0.0127,
+          "ks": 0.0254,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4032,
+          "status": "stable"
+        },
+        {
+          "column": "airtime_active_weeks",
+          "n": 2539,
+          "psi": 0.0124,
+          "ks": 0.028,
+          "missing_rate_ref": 0.0291,
+          "missing_rate_now": 0.0305,
+          "status": "stable"
+        },
+        {
+          "column": "repayment_score@A",
+          "n": 2619,
+          "psi": 0.0112,
+          "ks": 0.0485,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "probability_of_default@A",
+          "n": 2619,
+          "psi": 0.0106,
+          "ks": 0.0437,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "kyc_match_score",
+          "n": 2619,
+          "psi": 0.0105,
+          "ks": 0.0261,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "network_reciprocity",
+          "n": 1563,
+          "psi": 0.0096,
+          "ks": 0.0294,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4032,
+          "status": "stable"
+        },
+        {
+          "column": "conflict_rate",
+          "n": 2619,
+          "psi": 0.0092,
+          "ks": 0.0399,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "income_floor_ratio",
+          "n": 2535,
+          "psi": 0.0082,
+          "ks": 0.0319,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "monthly_repayment",
+          "n": 2619,
+          "psi": 0.0079,
+          "ks": 0.0182,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "network_reliability",
+          "n": 1563,
+          "psi": 0.0044,
+          "ks": 0.0185,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4032,
+          "status": "stable"
+        },
+        {
+          "column": "airtime_cadence",
+          "n": 2537,
+          "psi": 0.0039,
+          "ks": 0.0169,
+          "missing_rate_ref": 0.0298,
+          "missing_rate_now": 0.0313,
+          "status": "stable"
+        },
+        {
+          "column": "repayment_score@B",
+          "n": 2619,
+          "psi": 0.0039,
+          "ks": 0.0368,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "probability_of_default@B",
+          "n": 2619,
+          "psi": 0.0037,
+          "ks": 0.0279,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "dti",
+          "n": 2535,
+          "psi": 0.0034,
+          "ks": 0.0183,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_month_coverage",
+          "n": 2535,
+          "psi": 0.0032,
+          "ks": 0.0254,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "network_conflict_rate",
+          "n": 1563,
+          "psi": 0.0018,
+          "ks": 0.0304,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4032,
+          "status": "stable"
+        },
+        {
+          "column": "income_recovery",
+          "n": 2535,
+          "psi": 0.0018,
+          "ks": 0.0162,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "expense_buffer",
+          "n": 2535,
+          "psi": 0.0018,
+          "ks": 0.015,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_diversity",
+          "n": 2535,
+          "psi": 0.0015,
+          "ks": 0.018,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "utility_continuity",
+          "n": 1546,
+          "psi": 0.001,
+          "ks": 0.015,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.4097,
+          "status": "stable"
+        },
+        {
+          "column": "source_freshness",
+          "n": 2619,
+          "psi": 0.0009,
+          "ks": 0.0127,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "cashflow_stress_rate",
+          "n": 2535,
+          "psi": 0.0006,
+          "ks": 0.013,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "watchlist_clear",
+          "n": 2619,
+          "psi": 0.0,
+          "ks": 0.0031,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "identity_conflict",
+          "n": 2619,
+          "psi": 0.0,
+          "ks": 0.0086,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "recent_activity_flag",
+          "n": 2613,
+          "psi": 0.0,
+          "ks": 0.0,
+          "missing_rate_ref": 0.0016,
+          "missing_rate_now": 0.0023,
+          "status": "stable"
+        },
+        {
+          "column": "source_completeness",
+          "n": 2619,
+          "psi": 0.0,
+          "ks": 0.0121,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "thin_file_flag",
+          "n": 2619,
+          "psi": 0.0,
+          "ks": 0.0016,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        }
+      ]
+    },
+    "monitoring": {
+      "reference_version": "drift-synthetic-s7-n20000",
+      "thresholds": {
+        "psi_monitor": 0.1,
+        "psi_investigate": 0.25
+      },
+      "alerts": [
+        "income_floor_ratio",
+        "macro_adjusted_buffer",
+        "monthly_repayment"
+      ],
+      "watch": [],
+      "context_shift": [
+        "macro_stress_index"
+      ],
+      "columns": [
+        {
+          "column": "macro_stress_index",
+          "n": 1402,
+          "psi": 5.4552,
+          "ks": 0.75,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "context"
+        },
+        {
+          "column": "income_floor_ratio",
+          "n": 1357,
+          "psi": 0.5752,
+          "ks": 0.3223,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "investigate"
+        },
+        {
+          "column": "macro_adjusted_buffer",
+          "n": 1357,
+          "psi": 0.3382,
+          "ks": 0.2296,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "investigate"
+        },
+        {
+          "column": "monthly_repayment",
+          "n": 1402,
+          "psi": 0.3157,
+          "ks": 0.2068,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "investigate"
+        },
+        {
+          "column": "probability_of_default@B",
+          "n": 1402,
+          "psi": 0.0574,
+          "ks": 0.0841,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "repayment_score@B",
+          "n": 1402,
+          "psi": 0.054,
+          "ks": 0.0886,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "repayment_score@A",
+          "n": 1402,
+          "psi": 0.0485,
+          "ks": 0.0883,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "probability_of_default@A",
+          "n": 1402,
+          "psi": 0.0481,
+          "ks": 0.0814,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "utility_missed_rate",
+          "n": 854,
+          "psi": 0.0363,
+          "ks": 0.0759,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.3909,
+          "status": "stable"
+        },
+        {
+          "column": "loan_to_income",
+          "n": 1357,
+          "psi": 0.0299,
+          "ks": 0.0804,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "utility_regularity",
+          "n": 854,
+          "psi": 0.0274,
+          "ks": 0.0783,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.3909,
+          "status": "stable"
+        },
+        {
+          "column": "network_stability",
+          "n": 838,
+          "psi": 0.026,
+          "ks": 0.0385,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4023,
+          "status": "stable"
+        },
+        {
+          "column": "utility_on_time_rate",
+          "n": 854,
+          "psi": 0.0236,
+          "ks": 0.074,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.3909,
+          "status": "stable"
+        },
+        {
+          "column": "dti",
+          "n": 1357,
+          "psi": 0.0162,
+          "ks": 0.0382,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "conflict_rate",
+          "n": 1402,
+          "psi": 0.0156,
+          "ks": 0.0546,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_cv",
+          "n": 1357,
+          "psi": 0.0128,
+          "ks": 0.0325,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "utility_continuity",
+          "n": 854,
+          "psi": 0.0115,
+          "ks": 0.0274,
+          "missing_rate_ref": 0.41,
+          "missing_rate_now": 0.3909,
+          "status": "stable"
+        },
+        {
+          "column": "airtime_cadence",
+          "n": 1359,
+          "psi": 0.0104,
+          "ks": 0.038,
+          "missing_rate_ref": 0.0298,
+          "missing_rate_now": 0.0307,
+          "status": "stable"
+        },
+        {
+          "column": "network_reciprocity",
+          "n": 838,
+          "psi": 0.01,
+          "ks": 0.0413,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4023,
+          "status": "stable"
+        },
+        {
+          "column": "expense_buffer",
+          "n": 1357,
+          "psi": 0.0094,
+          "ks": 0.0193,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_month_coverage",
+          "n": 1357,
+          "psi": 0.0061,
+          "ks": 0.0187,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "network_reliability",
+          "n": 838,
+          "psi": 0.0057,
+          "ks": 0.0252,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4023,
+          "status": "stable"
+        },
+        {
+          "column": "kyc_match_score",
+          "n": 1402,
+          "psi": 0.004,
+          "ks": 0.0168,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "airtime_active_weeks",
+          "n": 1360,
+          "psi": 0.0037,
+          "ks": 0.0262,
+          "missing_rate_ref": 0.0291,
+          "missing_rate_now": 0.03,
+          "status": "stable"
+        },
+        {
+          "column": "inflow_diversity",
+          "n": 1357,
+          "psi": 0.0012,
+          "ks": 0.0099,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "source_freshness",
+          "n": 1402,
+          "psi": 0.0005,
+          "ks": 0.0098,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "network_conflict_rate",
+          "n": 838,
+          "psi": 0.0003,
+          "ks": 0.0344,
+          "missing_rate_ref": 0.4041,
+          "missing_rate_now": 0.4023,
+          "status": "stable"
+        },
+        {
+          "column": "cashflow_stress_rate",
+          "n": 1357,
+          "psi": 0.0002,
+          "ks": 0.0106,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "income_recovery",
+          "n": 1357,
+          "psi": 0.0002,
+          "ks": 0.0116,
+          "missing_rate_ref": 0.0292,
+          "missing_rate_now": 0.0321,
+          "status": "stable"
+        },
+        {
+          "column": "watchlist_clear",
+          "n": 1402,
+          "psi": 0.0,
+          "ks": 0.0043,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "identity_conflict",
+          "n": 1402,
+          "psi": 0.0,
+          "ks": 0.0022,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "recent_activity_flag",
+          "n": 1402,
+          "psi": 0.0,
+          "ks": 0.0,
+          "missing_rate_ref": 0.0016,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "source_completeness",
+          "n": 1402,
+          "psi": 0.0,
+          "ks": 0.0121,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        },
+        {
+          "column": "thin_file_flag",
+          "n": 1402,
+          "psi": 0.0,
+          "ks": 0.0117,
+          "missing_rate_ref": 0.0,
+          "missing_rate_now": 0.0,
+          "status": "stable"
+        }
+      ]
+    }
+  },
+  "fairness": {
+    "region": {
+      "a": [
+        {
+          "region": "rural",
+          "n": 1522,
+          "observed_default_rate": 0.1557,
+          "mean_score": 549.0,
+          "auto_approval_rate": 0.0926,
+          "decline_rate": 0.3344,
+          "auto_rate_among_repayers": 0.1058,
+          "default_rate_among_auto": 0.0355,
+          "roc_auc": 0.738,
+          "adverse_impact_ratio": 0.8606
+        },
+        {
+          "region": "urban",
+          "n": 2499,
+          "observed_default_rate": 0.1481,
+          "mean_score": 556.0,
+          "auto_approval_rate": 0.1076,
+          "decline_rate": 0.2777,
+          "auto_rate_among_repayers": 0.1217,
+          "default_rate_among_auto": 0.0372,
+          "roc_auc": 0.7652,
+          "adverse_impact_ratio": 1.0
+        }
+      ],
+      "b": [
+        {
+          "region": "rural",
+          "n": 1522,
+          "observed_default_rate": 0.1557,
+          "mean_score": 554.9,
+          "auto_approval_rate": 0.1294,
+          "decline_rate": 0.2976,
+          "auto_rate_among_repayers": 0.151,
+          "default_rate_among_auto": 0.0152,
+          "roc_auc": 0.8089,
+          "adverse_impact_ratio": 0.9825
+        },
+        {
+          "region": "urban",
+          "n": 2499,
+          "observed_default_rate": 0.1481,
+          "mean_score": 558.7,
+          "auto_approval_rate": 0.1317,
+          "decline_rate": 0.2637,
+          "auto_rate_among_repayers": 0.1484,
+          "default_rate_among_auto": 0.0395,
+          "roc_auc": 0.7985,
+          "adverse_impact_ratio": 1.0
+        }
+      ]
+    },
+    "sex": {
+      "a": [
+        {
+          "sex": "female",
+          "n": 1949,
+          "observed_default_rate": 0.1596,
+          "mean_score": 552.9,
+          "auto_approval_rate": 0.099,
+          "decline_rate": 0.3155,
+          "auto_rate_among_repayers": 0.1142,
+          "default_rate_among_auto": 0.0311,
+          "roc_auc": 0.7787,
+          "adverse_impact_ratio": 0.9456
+        },
+        {
+          "sex": "male",
+          "n": 2072,
+          "observed_default_rate": 0.1429,
+          "mean_score": 553.7,
+          "auto_approval_rate": 0.1047,
+          "decline_rate": 0.2838,
+          "auto_rate_among_repayers": 0.1171,
+          "default_rate_among_auto": 0.0415,
+          "roc_auc": 0.7287,
+          "adverse_impact_ratio": 1.0
+        }
+      ],
+      "b": [
+        {
+          "sex": "female",
+          "n": 1949,
+          "observed_default_rate": 0.1596,
+          "mean_score": 556.1,
+          "auto_approval_rate": 0.1272,
+          "decline_rate": 0.2971,
+          "auto_rate_among_repayers": 0.1471,
+          "default_rate_among_auto": 0.0282,
+          "roc_auc": 0.8133,
+          "adverse_impact_ratio": 0.9478
+        },
+        {
+          "sex": "male",
+          "n": 2072,
+          "observed_default_rate": 0.1429,
+          "mean_score": 558.4,
+          "auto_approval_rate": 0.1342,
+          "decline_rate": 0.2572,
+          "auto_rate_among_repayers": 0.1515,
+          "default_rate_among_auto": 0.0324,
+          "roc_auc": 0.7908,
+          "adverse_impact_ratio": 1.0
+        }
+      ]
+    }
+  },
+  "proxy_detection": {
+    "region": {
+      "auc_predicting_group_from_features": 0.6657,
+      "alert": false,
+      "strongest_associated_features": [
+        "inflow_cv",
+        "inflow_month_coverage",
+        "pillar_stability",
+        "loan_to_income",
+        "utility_missed_rate"
+      ]
+    },
+    "sex": {
+      "auc_predicting_group_from_features": 0.5188,
+      "alert": false,
+      "strongest_associated_features": [
+        "utility_missed_rate",
+        "pillar_hunhu",
+        "utility_on_time_rate",
+        "network_reciprocity",
+        "source_completeness"
+      ]
+    }
+  },
+  "champion_challenger": {
+    "target_challenger_share": 0.15,
+    "arms": [
+      {
+        "arm": "champion",
+        "decision_mode": "A",
+        "n": 3381,
+        "share": 0.8408,
+        "auto_share": 0.1017,
+        "default_rate_auto": 0.0407,
+        "review_share": 0.5983,
+        "decline_share": 0.2999,
+        "default_rate_declined": 0.2209
+      },
+      {
+        "arm": "challenger",
+        "decision_mode": "B",
+        "n": 640,
+        "share": 0.1592,
+        "auto_share": 0.1359,
+        "default_rate_auto": 0.0115,
+        "review_share": 0.5781,
+        "decline_share": 0.2859,
+        "default_rate_declined": 0.1749
+      }
+    ],
+    "mode_a_b_route_agreement": 0.8863
+  },
+  "inclusion_return": [
+    {
+      "quarter": "2025Q2",
+      "region": "rural",
+      "applications": 508,
+      "approved_a": 57,
+      "approval_rate_a": 0.1122,
+      "volume_a": 21140.0,
+      "default_rate_approved_a": 0.0175,
+      "approved_b": 76,
+      "approval_rate_b": 0.1496,
+      "volume_b": 27790.0,
+      "default_rate_approved_b": 0.0132
+    },
+    {
+      "quarter": "2025Q2",
+      "region": "urban",
+      "applications": 808,
+      "approved_a": 98,
+      "approval_rate_a": 0.1213,
+      "volume_a": 47870.0,
+      "default_rate_approved_a": 0.0714,
+      "approved_b": 119,
+      "approval_rate_b": 0.1473,
+      "volume_b": 60000.0,
+      "default_rate_approved_b": 0.0588
+    },
+    {
+      "quarter": "2025Q3",
+      "region": "rural",
+      "applications": 475,
+      "approved_a": 56,
+      "approval_rate_a": 0.1179,
+      "volume_a": 23190.0,
+      "default_rate_approved_a": 0.0536,
+      "approved_b": 73,
+      "approval_rate_b": 0.1537,
+      "volume_b": 27070.0,
+      "default_rate_approved_b": 0.0137
+    },
+    {
+      "quarter": "2025Q3",
+      "region": "urban",
+      "applications": 828,
+      "approved_a": 104,
+      "approval_rate_a": 0.1256,
+      "volume_a": 55500.0,
+      "default_rate_approved_a": 0.0192,
+      "approved_b": 125,
+      "approval_rate_b": 0.151,
+      "volume_b": 65810.0,
+      "default_rate_approved_b": 0.024
+    },
+    {
+      "quarter": "2025Q4",
+      "region": "rural",
+      "applications": 274,
+      "approved_a": 19,
+      "approval_rate_a": 0.0693,
+      "volume_a": 6910.0,
+      "default_rate_approved_a": 0.0,
+      "approved_b": 32,
+      "approval_rate_b": 0.1168,
+      "volume_b": 12030.0,
+      "default_rate_approved_b": 0.0
+    },
+    {
+      "quarter": "2025Q4",
+      "region": "urban",
+      "applications": 423,
+      "approved_a": 36,
+      "approval_rate_a": 0.0851,
+      "volume_a": 14630.0,
+      "default_rate_approved_a": 0.0278,
+      "approved_b": 46,
+      "approval_rate_b": 0.1087,
+      "volume_b": 17240.0,
+      "default_rate_approved_b": 0.0435
+    },
+    {
+      "quarter": "2026Q1",
+      "region": "rural",
+      "applications": 204,
+      "approved_a": 9,
+      "approval_rate_a": 0.0441,
+      "volume_a": 2230.0,
+      "default_rate_approved_a": 0.1111,
+      "approved_b": 15,
+      "approval_rate_b": 0.0735,
+      "volume_b": 3740.0,
+      "default_rate_approved_b": 0.0667
+    },
+    {
+      "quarter": "2026Q1",
+      "region": "urban",
+      "applications": 337,
+      "approved_a": 28,
+      "approval_rate_a": 0.0831,
+      "volume_a": 9790.0,
+      "default_rate_approved_a": 0.0,
+      "approved_b": 36,
+      "approval_rate_b": 0.1068,
+      "volume_b": 10920.0,
+      "default_rate_approved_b": 0.0278
+    },
+    {
+      "quarter": "2026Q2",
+      "region": "rural",
+      "applications": 61,
+      "approved_a": 0,
+      "approval_rate_a": 0.0,
+      "volume_a": 0.0,
+      "default_rate_approved_a": null,
+      "approved_b": 1,
+      "approval_rate_b": 0.0164,
+      "volume_b": 100.0,
+      "default_rate_approved_b": 0.0
+    },
+    {
+      "quarter": "2026Q2",
+      "region": "urban",
+      "applications": 103,
+      "approved_a": 3,
+      "approval_rate_a": 0.0291,
+      "volume_a": 900.0,
+      "default_rate_approved_a": 0.0,
+      "approved_b": 3,
+      "approval_rate_b": 0.0291,
+      "volume_b": 900.0,
+      "default_rate_approved_b": 0.0
+    }
+  ],
+  "responsible_lending": {
+    "cap_pct": 50.0,
+    "share_above_cap": 0.4029,
+    "default_rate_above_cap": 0.2148,
+    "default_rate_within_cap": 0.1079,
+    "auto_approved_above_cap": 0,
+    "by_mode": [
+      {
+        "mode": "A",
+        "auto_approved": 410,
+        "default_rate_auto": 0.0366,
+        "withheld_by_cap": 258,
+        "default_rate_withheld": 0.0814
+      },
+      {
+        "mode": "B",
+        "auto_approved": 526,
+        "default_rate_auto": 0.0304,
+        "withheld_by_cap": 298,
+        "default_rate_withheld": 0.0403
+      }
+    ]
+  },
+  "prohibited_features_found": [],
+  "mode_a_weight_suggestion": {
+    "method": "logistic regression of repaid_on_time on the five pillar scores (train split, Hunhu present); positive coefficients normalised to 1",
+    "current": {
+      "stability": 0.2,
+      "discipline": 0.3,
+      "identity": 0.2,
+      "hunhu": 0.15,
+      "resilience": 0.15
+    },
+    "suggested": {
+      "stability": 0.182,
+      "discipline": 0.302,
+      "identity": 0.288,
+      "hunhu": 0.169,
+      "resilience": 0.059
+    },
+    "n": 3835,
+    "note": "Evidence for the recalibration required by the spec. Adopt only through the policy change process."
+  },
+  "source_outage_scenarios": {
+    "n": 400,
+    "baseline": {
+      "mode_A": {
+        "mean_score": 553.9,
+        "mean_score_change_vs_baseline": 0.0,
+        "mean_confidence": 93.1,
+        "share_manual_review": 0.6,
+        "share_auto_approval": 0.135,
+        "share_scoring_stopped": 0.0
+      },
+      "mode_B": {
+        "mean_score": 559.1,
+        "mean_score_change_vs_baseline": 0.0,
+        "mean_confidence": 93.1,
+        "share_manual_review": 0.603,
+        "share_auto_approval": 0.163,
+        "share_scoring_stopped": 0.0
+      }
+    },
+    "hunhu_missing": {
+      "mode_A": {
+        "mean_score": 554.8,
+        "mean_score_change_vs_baseline": 0.9,
+        "mean_confidence": 89.8,
+        "share_manual_review": 0.848,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 0.0
+      },
+      "mode_B": {
+        "mean_score": 558.0,
+        "mean_score_change_vs_baseline": -1.2,
+        "mean_confidence": 89.8,
+        "share_manual_review": 0.848,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 0.0
+      }
+    },
+    "digital_money_outage": {
+      "mode_A": {
+        "mean_score": 528.2,
+        "mean_score_change_vs_baseline": -25.7,
+        "mean_confidence": 85.2,
+        "share_manual_review": 1.0,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 0.0
+      },
+      "mode_B": {
+        "mean_score": 555.4,
+        "mean_score_change_vs_baseline": -3.7,
+        "mean_confidence": 85.2,
+        "share_manual_review": 1.0,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 0.0
+      }
+    },
+    "utility_outage": {
+      "mode_A": {
+        "mean_score": 543.1,
+        "mean_score_change_vs_baseline": -10.9,
+        "mean_confidence": 90.8,
+        "share_manual_review": 0.608,
+        "share_auto_approval": 0.072,
+        "share_scoring_stopped": 0.0
+      },
+      "mode_B": {
+        "mean_score": 558.2,
+        "mean_score_change_vs_baseline": -0.9,
+        "mean_confidence": 90.8,
+        "share_manual_review": 0.615,
+        "share_auto_approval": 0.16,
+        "share_scoring_stopped": 0.0
+      }
+    },
+    "airtime_outage": {
+      "mode_A": {
+        "mean_score": 544.8,
+        "mean_score_change_vs_baseline": -9.2,
+        "mean_confidence": 91.1,
+        "share_manual_review": 0.6,
+        "share_auto_approval": 0.08,
+        "share_scoring_stopped": 0.0
+      },
+      "mode_B": {
+        "mean_score": 551.4,
+        "mean_score_change_vs_baseline": -7.7,
+        "mean_confidence": 91.1,
+        "share_manual_review": 0.623,
+        "share_auto_approval": 0.133,
+        "share_scoring_stopped": 0.0
+      }
+    },
+    "identity_outage": {
+      "mode_A": {
+        "mean_score": null,
+        "mean_score_change_vs_baseline": 0.0,
+        "mean_confidence": null,
+        "share_manual_review": 1.0,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 1.0
+      },
+      "mode_B": {
+        "mean_score": null,
+        "mean_score_change_vs_baseline": 0.0,
+        "mean_confidence": null,
+        "share_manual_review": 1.0,
+        "share_auto_approval": 0.0,
+        "share_scoring_stopped": 1.0
+      }
+    }
+  },
+  "latency_seconds": {
+    "n": 200,
+    "limit": 2.0,
+    "A": {
+      "p50": 0.0011,
+      "p95": 0.0016,
+      "max": 0.0027
+    },
+    "B": {
+      "p50": 0.004,
+      "p95": 0.0053,
+      "max": 0.0071
+    }
+  },
+  "governance": {
+    "checks": {
+      "holdout_auc_ok": true,
+      "calibration_ece_ok": true,
+      "no_prohibited_features": true,
+      "lineage_versions_present": true,
+      "explanation_stability_ok": true,
+      "scoring_latency_ok": true,
+      "no_auto_approval_above_dsti_cap": true,
+      "fairness_four_fifths_ok": true
+    },
+    "verdict": "ACCEPT_FOR_PILOT",
+    "proxy_alerts": [],
+    "fairness_alerts": [],
+    "drift_alerts": {
+      "holdout": [],
+      "monitoring": [
+        "income_floor_ratio",
+        "macro_adjusted_buffer",
+        "monthly_repayment"
+      ]
+    },
+    "score_scale": {
+      "version": "log-odds-600@50:1-pdo20",
+      "formula": "score = 487.12 + 28.8539 * ln(odds of repaying); 20 points double the odds",
+      "pd_to_score": [
+        {
+          "pd": 0.005,
+          "score": 639.9
+        },
+        {
+          "pd": 0.01,
+          "score": 619.7
+        },
+        {
+          "pd": 0.02,
+          "score": 599.4
+        },
+        {
+          "pd": 0.06,
+          "score": 566.5
+        },
+        {
+          "pd": 0.1,
+          "score": 550.5
+        },
+        {
+          "pd": 0.15,
+          "score": 537.2
+        },
+        {
+          "pd": 0.25,
+          "score": 518.8
+        },
+        {
+          "pd": 0.5,
+          "score": 487.1
+        }
+      ],
+      "pd_at_score": [
+        {
+          "score": 450,
+          "pd_mode_a": 0.783568,
+          "pd_mode_b": 0.783568
+        },
+        {
+          "score": 500,
+          "pd_mode_a": 0.390244,
+          "pd_mode_b": 0.390244
+        },
+        {
+          "score": 550,
+          "pd_mode_a": 0.101638,
+          "pd_mode_b": 0.101638
+        },
+        {
+          "score": 600,
+          "pd_mode_a": 0.019608,
+          "pd_mode_b": 0.019608
+        },
+        {
+          "score": 650,
+          "pd_mode_a": 0.003523,
+          "pd_mode_b": 0.003523
+        },
+        {
+          "score": 720,
+          "pd_mode_a": 0.000312,
+          "pd_mode_b": 0.000312
+        }
+      ],
+      "cutoffs": {
+        "auto_approval_max_pd": 0.06,
+        "break_even_pd": 0.25,
+        "decline_above_pd": 0.15,
+        "net_margin_on_good_loan": 0.2,
+        "loss_given_default": 0.6
+      }
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-24T08:58:12+00:00",
+    "dataset": {
+      "dataset_version": "synthetic-s7-n20000",
+      "seed": 7,
+      "n_applications": 20000,
+      "n_labelled": 16625,
+      "default_rate_labelled": 0.1485,
+      "application_window": [
+        "2023-07-01",
+        "2026-06-30"
+      ],
+      "data_cutoff": "2026-09-30",
+      "label_definition": "repaid_on_time = max_dpd < 30 within min(12, term) months",
+      "files": {
+        "evidence.jsonl.gz": "engine input - one evidence JSON per application",
+        "outcomes.csv": "labels (only for matured, consented applications)",
+        "audit_groups.csv": "fairness-audit attributes - NEVER engine inputs",
+        "hidden_truth.csv": "latent traits for diagnostics only - NEVER engine inputs"
+      }
+    },
+    "split_counts": {
+      "calibration": {
+        "n": 3228,
+        "dropped_household_overlap": 507
+      },
+      "early_stop": {
+        "n": 1581,
+        "dropped_household_overlap": 219
+      },
+      "holdout": {
+        "n": 3309,
+        "dropped_household_overlap": 690
+      },
+      "monitoring": {
+        "n": 1909,
+        "dropped_household_overlap": 507
+      },
+      "train": {
+        "n": 6436,
+        "dropped_household_overlap": 0
+      }
+    },
+    "labelled_but_unscorable_critical_missing": 162,
+    "mode_b": {
+      "model_version": "xgb-modeB-dfc298b37c",
+      "training_data_version": "synthetic-s7-n20000",
+      "calibration_version": "platt-8b92ec90b1",
+      "feature_schema_version": "v1",
+      "monotone_constraints": [
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "params": {
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "max_depth": 4,
+        "eta": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "lambda": 2.0,
+        "tree_method": "hist",
+        "seed": 42
+      },
+      "best_iteration": 137,
+      "default_class_weight": 5.56734693877551,
+      "n_train": 6436,
+      "n_early_stop": 1362,
+      "n_calibration": 2721
+    },
+    "reference_profile_version": "profile-synthetic-s7-n20000",
+    "learn_bounds": false
+  }
+}

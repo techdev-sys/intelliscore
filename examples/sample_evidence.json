@@ -1,0 +1,638 @@
+{
+  "application": {
+    "application_id": "APP-0000004",
+    "applicant_id": "APL-000004",
+    "household_id": "HH-000004",
+    "application_timestamp": "2025-09-08T15:32:00",
+    "requested_amount": 260.0,
+    "term_months": 3,
+    "currency": "USD",
+    "consent_status": "confirmed",
+    "consent_timestamp": "2025-09-08T15:06:00",
+    "existing_monthly_obligations": 22.75,
+    "declared_monthly_income": 145.44,
+    "thin_file_flag": 0
+  },
+  "identity": {
+    "status": "verified",
+    "source_timestamp": "2025-09-01T15:32:00",
+    "provider": "national-registry+biometric-vendor",
+    "name_match": 0.959,
+    "national_id_match": 1.0,
+    "document_match": 0.9713,
+    "biometric_match": 0.9427,
+    "watchlist_hit": false,
+    "duplicate_identity": false,
+    "duplicate_device": false,
+    "identity_conflict": false
+  },
+  "utility": {
+    "status": "verified",
+    "source_timestamp": "2025-08-22T15:32:00",
+    "provider": "ZESA-postpaid",
+    "cycles": [
+      {
+        "due_date": "2025-01-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-01-12",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-02-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-02-10",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-03-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-03-29",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-04-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-04-20",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-05-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-05-13",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-06-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-06-11",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-07-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-07-21",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-08-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-08-12",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-09-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-09-17",
+        "amount_paid": 4.75
+      },
+      {
+        "due_date": "2025-10-20",
+        "amount_due": 4.75,
+        "settled_date": "2025-10-22",
+        "amount_paid": 4.75
+      }
+    ]
+  },
+  "digital_money": {
+    "status": "verified",
+    "source_timestamp": "2025-08-25T15:32:00",
+    "provider": "EcoCash",
+    "account_opened": "2022-01-08",
+    "months": [
+      {
+        "month": "2024-08",
+        "inflow": 202.24,
+        "outflow": 194.42,
+        "min_balance": 2.67,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2024-08-25"
+      },
+      {
+        "month": "2024-09",
+        "inflow": 80.63,
+        "outflow": 68.89,
+        "min_balance": 5.17,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2024-09-28"
+      },
+      {
+        "month": "2024-10",
+        "inflow": 45.55,
+        "outflow": 39.16,
+        "min_balance": 3.23,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2024-10-26"
+      },
+      {
+        "month": "2024-11",
+        "inflow": 77.33,
+        "outflow": 62.78,
+        "min_balance": 10.46,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2024-11-28"
+      },
+      {
+        "month": "2024-12",
+        "inflow": 49.1,
+        "outflow": 45.28,
+        "min_balance": 7.98,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2024-12-29"
+      },
+      {
+        "month": "2025-01",
+        "inflow": 79.22,
+        "outflow": 69.2,
+        "min_balance": 4.44,
+        "inflow_sources": [
+          "CP-0000005"
+        ],
+        "last_txn_date": "2025-01-25"
+      },
+      {
+        "month": "2025-02",
+        "inflow": 0.0,
+        "outflow": 37.38,
+        "min_balance": 0.0,
+        "inflow_sources": [],
+        "last_txn_date": "2025-02-28"
+      },
+      {
+        "month": "2025-03",
+        "inflow": 106.44,
+        "outflow": 100.38,
+        "min_balance": 5.17,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-03-27"
+      },
+      {
+        "month": "2025-04",
+        "inflow": 152.89,
+        "outflow": 149.23,
+        "min_balance": 8.25,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-04-26"
+      },
+      {
+        "month": "2025-05",
+        "inflow": 120.81,
+        "outflow": 114.26,
+        "min_balance": 6.74,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-05-29"
+      },
+      {
+        "month": "2025-06",
+        "inflow": 190.29,
+        "outflow": 184.25,
+        "min_balance": 5.41,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-06-28"
+      },
+      {
+        "month": "2025-07",
+        "inflow": 357.73,
+        "outflow": 326.5,
+        "min_balance": 19.92,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-07-26"
+      },
+      {
+        "month": "2025-08",
+        "inflow": 108.41,
+        "outflow": 99.08,
+        "min_balance": 8.53,
+        "inflow_sources": [
+          "CP-0000005"
+        ],
+        "last_txn_date": "2025-08-31"
+      },
+      {
+        "month": "2025-09",
+        "inflow": 47.59,
+        "outflow": 43.76,
+        "min_balance": 7.53,
+        "inflow_sources": [
+          "CP-0000005",
+          "CP-0000006"
+        ],
+        "last_txn_date": "2025-09-08"
+      }
+    ]
+  },
+  "airtime": {
+    "status": "verified",
+    "source_timestamp": "2025-09-08T15:32:00",
+    "provider": "Telecel",
+    "line_activation_date": "2021-03-08",
+    "top_ups": [
+      {
+        "date": "2024-08-09",
+        "amount": 4.36,
+        "package": true
+      },
+      {
+        "date": "2024-08-16",
+        "amount": 1.46,
+        "package": true
+      },
+      {
+        "date": "2024-08-21",
+        "amount": 0.72,
+        "package": false
+      },
+      {
+        "date": "2024-08-23",
+        "amount": 2.71,
+        "package": true
+      },
+      {
+        "date": "2024-08-27",
+        "amount": 1.81,
+        "package": false
+      },
+      {
+        "date": "2024-08-30",
+        "amount": 0.49,
+        "package": false
+      },
+      {
+        "date": "2024-09-05",
+        "amount": 1.42,
+        "package": false
+      },
+      {
+        "date": "2024-09-13",
+        "amount": 1.49,
+        "package": false
+      },
+      {
+        "date": "2024-09-19",
+        "amount": 0.65,
+        "package": false
+      },
+      {
+        "date": "2024-09-23",
+        "amount": 1.87,
+        "package": false
+      },
+      {
+        "date": "2024-09-30",
+        "amount": 2.25,
+        "package": true
+      },
+      {
+        "date": "2024-10-06",
+        "amount": 3.75,
+        "package": true
+      },
+      {
+        "date": "2024-10-12",
+        "amount": 1.74,
+        "package": false
+      },
+      {
+        "date": "2024-10-15",
+        "amount": 2.04,
+        "package": false
+      },
+      {
+        "date": "2024-10-23",
+        "amount": 1.25,
+        "package": true
+      },
+      {
+        "date": "2024-10-28",
+        "amount": 1.76,
+        "package": false
+      },
+      {
+        "date": "2024-10-31",
+        "amount": 1.65,
+        "package": false
+      },
+      {
+        "date": "2024-11-04",
+        "amount": 1.39,
+        "package": false
+      },
+      {
+        "date": "2024-11-07",
+        "amount": 1.25,
+        "package": false
+      },
+      {
+        "date": "2024-11-12",
+        "amount": 1.03,
+        "package": false
+      },
+      {
+        "date": "2024-11-18",
+        "amount": 1.49,
+        "package": false
+      },
+      {
+        "date": "2024-11-22",
+        "amount": 2.1,
+        "package": false
+      },
+      {
+        "date": "2024-11-26",
+        "amount": 1.61,
+        "package": false
+      },
+      {
+        "date": "2024-12-01",
+        "amount": 0.55,
+        "package": true
+      },
+      {
+        "date": "2025-03-21",
+        "amount": 1.77,
+        "package": false
+      },
+      {
+        "date": "2025-03-25",
+        "amount": 1.13,
+        "package": false
+      },
+      {
+        "date": "2025-03-29",
+        "amount": 0.54,
+        "package": false
+      },
+      {
+        "date": "2025-04-03",
+        "amount": 1.86,
+        "package": true
+      },
+      {
+        "date": "2025-04-10",
+        "amount": 1.1,
+        "package": false
+      },
+      {
+        "date": "2025-04-15",
+        "amount": 1.48,
+        "package": true
+      },
+      {
+        "date": "2025-04-23",
+        "amount": 0.99,
+        "package": false
+      },
+      {
+        "date": "2025-04-28",
+        "amount": 1.87,
+        "package": false
+      },
+      {
+        "date": "2025-05-02",
+        "amount": 1.77,
+        "package": false
+      },
+      {
+        "date": "2025-05-06",
+        "amount": 1.06,
+        "package": true
+      },
+      {
+        "date": "2025-05-13",
+        "amount": 4.43,
+        "package": true
+      },
+      {
+        "date": "2025-05-22",
+        "amount": 0.78,
+        "package": false
+      },
+      {
+        "date": "2025-05-26",
+        "amount": 1.21,
+        "package": false
+      },
+      {
+        "date": "2025-05-28",
+        "amount": 0.82,
+        "package": false
+      },
+      {
+        "date": "2025-06-02",
+        "amount": 1.31,
+        "package": false
+      },
+      {
+        "date": "2025-06-05",
+        "amount": 2.23,
+        "package": true
+      },
+      {
+        "date": "2025-06-11",
+        "amount": 1.29,
+        "package": true
+      },
+      {
+        "date": "2025-06-14",
+        "amount": 1.17,
+        "package": false
+      },
+      {
+        "date": "2025-06-17",
+        "amount": 1.57,
+        "package": true
+      },
+      {
+        "date": "2025-06-21",
+        "amount": 1.64,
+        "package": false
+      },
+      {
+        "date": "2025-06-25",
+        "amount": 1.57,
+        "package": true
+      },
+      {
+        "date": "2025-06-28",
+        "amount": 1.19,
+        "package": true
+      },
+      {
+        "date": "2025-06-30",
+        "amount": 1.28,
+        "package": true
+      },
+      {
+        "date": "2025-07-06",
+        "amount": 0.96,
+        "package": true
+      },
+      {
+        "date": "2025-07-11",
+        "amount": 3.09,
+        "package": true
+      },
+      {
+        "date": "2025-07-13",
+        "amount": 1.92,
+        "package": false
+      },
+      {
+        "date": "2025-07-17",
+        "amount": 2.5,
+        "package": false
+      },
+      {
+        "date": "2025-07-19",
+        "amount": 3.18,
+        "package": false
+      },
+      {
+        "date": "2025-07-21",
+        "amount": 2.31,
+        "package": true
+      },
+      {
+        "date": "2025-07-24",
+        "amount": 1.6,
+        "package": true
+      },
+      {
+        "date": "2025-07-29",
+        "amount": 0.67,
+        "package": true
+      },
+      {
+        "date": "2025-08-02",
+        "amount": 0.9,
+        "package": false
+      },
+      {
+        "date": "2025-08-06",
+        "amount": 0.75,
+        "package": false
+      },
+      {
+        "date": "2025-08-10",
+        "amount": 0.83,
+        "package": true
+      },
+      {
+        "date": "2025-08-13",
+        "amount": 0.92,
+        "package": false
+      },
+      {
+        "date": "2025-08-15",
+        "amount": 0.93,
+        "package": true
+      },
+      {
+        "date": "2025-08-25",
+        "amount": 1.32,
+        "package": true
+      },
+      {
+        "date": "2025-09-03",
+        "amount": 1.48,
+        "package": false
+      },
+      {
+        "date": "2025-09-06",
+        "amount": 2.95,
+        "package": false
+      },
+      {
+        "date": "2025-09-12",
+        "amount": 2.08,
+        "package": false
+      },
+      {
+        "date": "2025-09-17",
+        "amount": 1.96,
+        "package": true
+      },
+      {
+        "date": "2025-09-21",
+        "amount": 1.52,
+        "package": true
+      },
+      {
+        "date": "2025-09-27",
+        "amount": 0.97,
+        "package": false
+      },
+      {
+        "date": "2025-10-01",
+        "amount": 1.22,
+        "package": false
+      }
+    ]
+  },
+  "hunhu": {
+    "status": "verified",
+    "source_timestamp": "2025-05-13T15:32:00",
+    "consent_basis": "group_charter_consent",
+    "eligible_relationships": 7,
+    "reciprocal_verified_relationships": 5,
+    "recorded_obligations": 5,
+    "fulfilled_obligations": 5,
+    "graph_volatility": 0.213,
+    "links_checked": 7,
+    "conflicting_links": 0,
+    "evidence": [
+      {
+        "group_id": "GRP-40389",
+        "group_type": "mukando (ROSCA)",
+        "role": "member",
+        "contributions_due": 5,
+        "contributions_made": 5,
+        "verified_by": "group-ledger-attestation"
+      },
+      {
+        "group_id": "GRP-35642",
+        "group_type": "savings club",
+        "role": "member",
+        "contributions_due": 10,
+        "contributions_made": 8,
+        "verified_by": "group-ledger-attestation"
+      }
+    ]
+  },
+  "macro": {
+    "status": "verified",
+    "as_of": "2025-09-01",
+    "inflation_yoy_pct": 10.57,
+    "utility_tariff_change_pct": 8.28,
+    "fx_depreciation_pct": 7.43
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "dataset_version": "synthetic-s7-n20000",
+  "seed": 7,
+  "n_applications": 20000,
+  "n_labelled": 16625,
+  "default_rate_labelled": 0.1485,
+  "application_window": [
+    "2023-07-01",
+    "2026-06-30"
+  ],
+  "data_cutoff": "2026-09-30",
+  "label_definition": "repaid_on_time = max_dpd < 30 within min(12, term) months",
+  "files": {
+    "evidence.jsonl.gz": "engine input - one evidence JSON per application",
+    "outcomes.csv": "labels (only for matured, consented applications)",
+    "audit_groups.csv": "fairness-audit attributes - NEVER engine inputs",
+    "hidden_truth.csv": "latent traits for diagnostics only - NEVER engine inputs"
+  }
+}

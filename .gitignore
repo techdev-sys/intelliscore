@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+
+# Large generated datasets (people.sqlite is ~185 MB, over GitHub's 100 MB limit)
+data/**
+!data/**/
+!data/splits/README.txt
+!data/synthetic/manifest.json
+
+# Large generated outputs
+artifacts/scored_labelled.csv
+artifacts/audit_log.jsonl

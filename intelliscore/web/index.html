@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntelliScore Applicant Report</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3f0;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --border: #e2e0da;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #7a7974;
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --pos: #2a78d6;
+  --neg: #e34948;
+  --track: #e8e6e1;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warning: #fab219;
+  --warning-ink: #8a5a00;
+  --serious: #ec835a;
+  --serious-ink: #a4441c;
+  --critical: #d03b3b;
+  --critical-ink: #a32424;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --border: #33332f;
+    --text: #ffffff; --text-2: #c3c2b7; --muted: #918f86;
+    --accent: #3987e5; --accent-ink: #86b6ef; --pos: #3987e5; --neg: #e66767; --track: #2e2e2b;
+    --good-ink: #5fd35f; --warning-ink: #fab219; --serious-ink: #ec835a; --critical-ink: #f08080;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --border: #33332f;
+  --text: #ffffff; --text-2: #c3c2b7; --muted: #918f86;
+  --accent: #3987e5; --accent-ink: #86b6ef; --pos: #3987e5; --neg: #e66767; --track: #2e2e2b;
+  --good-ink: #5fd35f; --warning-ink: #fab219; --serious-ink: #ec835a; --critical-ink: #f08080;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+header.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 18px 0 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo {
+  width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px; letter-spacing: -.5px;
+}
+.brand h1 { font-size: 18px; margin: 0; letter-spacing: -.2px; }
+.brand small { display: block; color: var(--muted); font-size: 12.5px; margin-top: -2px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); background: var(--surface);
+}
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--surface); }
+.seg button {
+  border: 0; background: none; color: var(--text-2); padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+  padding: 20px;
+}
+.search { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 12px; align-items: end; }
+label { font-size: 12.5px; font-weight: 600; color: var(--text-2); display: block; margin-bottom: 5px; }
+input {
+  width: 100%; font: inherit; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.btn {
+  font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 9px; border: 0; cursor: pointer;
+  background: var(--accent); color: #fff; white-space: nowrap;
+}
+.btn.ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border); font-weight: 500; }
+.hint { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.chip {
+  font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+.chip span { color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); color: var(--text-2); }
+.candidates { margin-top: 10px; display: grid; gap: 6px; }
+.candidates button {
+  text-align: left; font: inherit; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; display: flex; justify-content: space-between; gap: 12px;
+}
+.candidates button span { color: var(--muted); font-variant-numeric: tabular-nums; }
+section { margin-top: 18px; }
+h2 { font-size: 15px; margin: 0 0 12px; letter-spacing: -.1px; }
+h2 small { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 13px; }
+.person { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+  display: grid; place-items: center; font-weight: 700; font-size: 19px; color: var(--text-2); flex: none;
+}
+.person h3 { margin: 0; font-size: 22px; letter-spacing: -.3px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--text-2); font-size: 13.5px; margin-top: 2px; }
+.meta b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.person .right { margin-left: auto; text-align: right; font-size: 12.5px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.kv div { font-size: 12.5px; color: var(--muted); }
+.kv b { display: block; font-size: 16px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+.score-num { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+.score-num small { font-size: 16px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+.band-label { font-size: 15px; font-weight: 600; margin-top: 6px; color: var(--text-2); }
+.scale { margin-top: 26px; position: relative; }
+.scale .bands { display: flex; gap: 2px; height: 10px; }
+.scale .bands div { height: 100%; }
+.scale .bands div:first-child { border-radius: 4px 0 0 4px; }
+.scale .bands div:last-child { border-radius: 0 4px 4px 0; }
+.scale .ticks { display: flex; gap: 2px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.scale .ticks div { text-align: center; }
+.marker { position: absolute; top: -14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.marker::before { content: ""; border: 6px solid transparent; border-top: 8px solid var(--text); }
+.marker::after { content: ""; width: 2px; height: 14px; background: var(--text); margin-top: -1px; }
+.summary { margin-top: 18px; color: var(--text-2); }
+.status {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface-2); font-weight: 600;
+}
+.status .ico { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 14px; flex: none; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stat { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.stat div { font-size: 12px; color: var(--muted); }
+.stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.reasons { margin: 12px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; }
+.reasons li { margin: 2px 0; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; }
+.pillar { display: flex; flex-direction: column; }
+.pillar header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pillar h3 { margin: 0; font-size: 16px; }
+.pillar .q { color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+.pillar .pscore { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.pillar .pscore small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.bar { height: 8px; background: var(--track); border-radius: 4px; margin: 10px 0 8px; overflow: hidden; }
+.bar div { height: 100%; background: var(--accent); border-radius: 4px; }
+.pmeta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-2); gap: 8px; flex-wrap: wrap; }
+.rating { font-weight: 600; color: var(--text); }
+.obs { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.obs li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; font-size: 13.5px; color: var(--text); }
+.obs .i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; margin-top: 1px; }
+.obs .good .i { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-ink); }
+.obs .concern .i { background: color-mix(in srgb, var(--serious) 22%, transparent); color: var(--serious-ink); }
+.obs .neutral .i { background: var(--surface-2); color: var(--muted); }
+.chart-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--text-2); font-size: 13px; margin-bottom: 12px; }
+.chart-head b { color: var(--text); font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--text-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.contrib { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; align-items: center; }
+.contrib .lab { font-size: 13px; color: var(--text-2); text-align: right; }
+.contrib .row { position: relative; height: 22px; }
+.contrib .axis { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--border); }
+.contrib .b { position: absolute; top: 4px; height: 14px; }
+.contrib .b.pos { background: var(--pos); border-radius: 0 4px 4px 0; }
+.contrib .b.neg { background: var(--neg); border-radius: 4px 0 0 4px; }
+.contrib .v { position: absolute; top: 2px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-2); white-space: nowrap; }
+.factors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.factors ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.factors li { font-size: 13.5px; display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.factors li:last-child { border-bottom: 0; }
+.factors li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dq { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; font-size: 13px; color: var(--text-2); }
+.dq h4 { margin: 0 0 4px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.dq ul { margin: 0; padding-left: 16px; }
+.outcome { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.audit { font-size: 12px; color: var(--muted); word-break: break-all; }
+.tip {
+  position: fixed; pointer-events: none; background: var(--text); color: var(--surface); font-size: 12px;
+  padding: 6px 9px; border-radius: 7px; max-width: 280px; z-index: 10; display: none;
+}
+[hidden] { display: none !important; }
+.card, .pillar, .hero > *, .factors > *, .dq > *, .kv > * { min-width: 0; overflow-wrap: anywhere; }
+html, body { overflow-x: hidden; }
+@media (max-width: 760px) {
+  .search { grid-template-columns: minmax(0, 1fr); }
+  .hero, .factors { grid-template-columns: minmax(0, 1fr); }
+  .contrib { grid-template-columns: 92px minmax(0, 1fr); }
+  .scale .ticks { font-size: 10.5px; }
+  .person .right { margin-left: 0; text-align: left; }
+  .score-num { font-size: 52px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  body { background: #fff; }
+  .no-print, header.top .seg { display: none !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">IS</div>
+      <div><h1>IntelliScore</h1><small>Alternative-data applicant report</small></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="pill" title="All people, IDs and phone numbers are randomly generated">Synthetic data</span>
+      <div class="seg" role="group" aria-label="Scoring mode">
+        <button id="modeA" aria-pressed="false" title="Deterministic, fully transparent pillar formula">Mode A · baseline</button>
+        <button id="modeB" aria-pressed="false" title="Calibrated XGBoost model with SHAP explanations">Mode B · model</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="card no-print">
+    <form class="search" id="form" autocomplete="off">
+      <div><label for="name">Full name</label><input id="name" placeholder="e.g. Rutendo Moyo"></div>
+      <div><label for="nid">National ID number</label><input id="nid" placeholder="e.g. 63-1234567 A 42"></div>
+      <button class="btn" type="submit">Find applicant</button>
+    </form>
+    <div class="hint">Type the name and the ID number. Spaces and dashes in the ID don't matter. A name alone lists possible matches.</div>
+    <div class="samples" id="samples"></div>
+    <div id="msg" class="msg" hidden></div>
+    <div id="cands" class="candidates"></div>
+  </div>
+
+  <div id="report" hidden></div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (x, d = 0) => (x === null || x === undefined ? "–" : Number(x).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const money = (cur, x) => (x === null || x === undefined ? "–" : `${esc(cur)} ${num(x, 2)}`);
+
+let mode = "B";
+let available = ["A"];
+let currentId = null;
+let lastReport = null;
+
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+async function api(path) {
+  const r = await fetch(path);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+
+function setMode(m) {
+  if (!available.includes(m)) m = "A";
+  mode = m;
+  store("is-mode", m);
+  $("#modeA").setAttribute("aria-pressed", m === "A");
+  $("#modeB").setAttribute("aria-pressed", m === "B");
+  if (currentId) openReport(currentId);
+}
+
+function showMsg(text) {
+  const el = $("#msg");
+  el.hidden = !text;
+  el.textContent = text || "";
+}
+
+async function search(ev) {
+  ev && ev.preventDefault();
+  const name = $("#name").value.trim();
+  const nid = $("#nid").value.trim();
+  $("#cands").innerHTML = "";
+  showMsg("");
+  if (!name && !nid) return showMsg("Enter a name and a national ID number.");
+  try {
+    const res = await api(`/v1/people/lookup?name=${encodeURIComponent(name)}&national_id=${encodeURIComponent(nid)}`);
+    if (res.status === "match") return openReport(res.matches[0].application_id);
+    showMsg(res.message);
+    $("#cands").innerHTML = res.matches.map((m) =>
+      `<button data-id="${esc(m.application_id)}"><b>${esc(m.full_name)}</b><span>${esc(m.national_id)} · ${esc(m.msisdn)}</span></button>`).join("");
+  } catch (e) { showMsg(e.message); }
+}
+
+async function openReport(id) {
+  currentId = id;
+  try {
+    const r = await api(`/v1/people/${encodeURIComponent(id)}/report?mode=${mode}`);
+    lastReport = r;
+    history.replaceState(null, "", `#${id}`);
+    render(r);
+  } catch (e) { showMsg(e.message); }
+}
+
+// Bands are defined by probability of default on the shared score scale; the
+// server sends the current cut-offs with each report (these are fallbacks).
+const BAND_COLORS = { Poor: "var(--critical)", Fair: "var(--serious)", Good: "var(--warning)", "Very good": "var(--good)", Excellent: "var(--good)" };
+let BANDS = [
+  { lo: 300, hi: 590, label: "Poor" },
+  { lo: 591, hi: 642, label: "Fair" },
+  { lo: 643, hi: 685, label: "Good" },
+  { lo: 686, hi: 751, label: "Very good" },
+  { lo: 752, hi: 850, label: "Excellent" },
+].map((b) => ({ ...b, color: BAND_COLORS[b.label] }));
+const ROUTES = {
+  AUTO_APPROVAL_ELIGIBLE: { label: "Eligible for auto-approval", color: "var(--good)", ico: "✓" },
+  MANUAL_REVIEW: { label: "Refer to credit officer", color: "var(--warning)", ico: "!" },
+  DECLINE_RECOMMENDED: { label: "Decline recommended", color: "var(--critical)", ico: "✕" },
+  BLOCKED: { label: "Blocked: no confirmed consent", color: "var(--critical)", ico: "✕" },
+};
+const GROUP_TITLES = {
+  stability: "Stability", discipline: "Discipline", identity: "Identity", hunhu: "Hunhu", resilience: "Resilience",
+  affordability: "Affordability", data_quality: "Data quality", supplementary: "Bureau (thin file)",
+};
+
+function scaleHtml(score) {
+  const span = 550;
+  const bands = BANDS.map((b) => `<div style="flex:${b.hi - b.lo + 1};background:${b.color}" title="${b.label}: ${b.lo}–${b.hi}"></div>`).join("");
+  const ticks = BANDS.map((b) => `<div style="flex:${b.hi - b.lo + 1}">${b.label}<br>${b.lo}</div>`).join("");
+  const pos = score === null ? null : ((score - 300) / span) * 100;
+  return `<div class="scale">${pos === null ? "" : `<div class="marker" style="left:${pos}%" aria-hidden="true"></div>`}
+    <div class="bands">${bands}</div><div class="ticks">${ticks}</div></div>`;
+}
+
+function contribHtml(a) {
+  const ex = a.explanation;
+  const groups = Object.entries(ex.contributions_by_pillar || {})
+    .filter(([, v]) => Math.abs(v) >= 0.05)
+    .sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+  if (!groups.length) return `<div class="msg">No contributions to show.</div>`;
+  const max = Math.max(...groups.map(([, v]) => Math.abs(v)), 1);
+  const rows = groups.map(([k, v]) => {
+    const w = (Math.abs(v) / max) * 46;
+    const pos = v >= 0;
+    const style = pos ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`;
+    const vStyle = pos ? `left:calc(50% + ${w}% + 6px)` : `right:calc(50% + ${w}% + 6px)`;
+    const tip = `${GROUP_TITLES[k] || k}: ${v >= 0 ? "+" : ""}${num(v, 1)} points`;
+    return `<div class="lab">${esc(GROUP_TITLES[k] || k)}</div>
+      <div class="row" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><div class="axis"></div>
+      <div class="b ${pos ? "pos" : "neg"}" style="${style}"></div>
+      <div class="v" style="${vStyle}">${v >= 0 ? "+" : "−"}${num(Math.abs(v), 1)}</div></div>`;
+  }).join("");
+  return `<div class="chart-head">
+      <div>Starts at <b>${num(ex.reference_score, 0)}</b> (${a.score_mode === "A" ? "an average applicant: every subscore 50" : "the model's average applicant"})
+        and ends at <b>${num(a.repayment_score)}</b>.</div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>raises score</span><span><i style="background:var(--neg)"></i>lowers score</span></div>
+    </div><div class="contrib">${rows}</div>`;
+}
+
+function pillarHtml(p) {
+  const hasScore = p.score !== null && p.score !== undefined;
+  const icon = { good: "✓", concern: "!", neutral: "•" };
+  const weight = p.effective_weight == null ? "excluded" : `${num(p.effective_weight * 100, 0)}% of score`;
+  return `<div class="card pillar">
+    <header><div><h3>${esc(p.title)}</h3><div class="q">${esc(p.question)}</div></div>
+      <div class="pscore">${hasScore ? num(p.score) : "–"}<small>/100</small></div></header>
+    <div class="bar" role="img" aria-label="${esc(p.title)} ${hasScore ? num(p.score) : "no evidence"} out of 100"><div style="width:${hasScore ? p.score : 0}%"></div></div>
+    <div class="pmeta"><span class="rating">${esc(p.rating)}</span><span>${weight}</span>
+      <span>${p.contribution_points >= 0 ? "+" : "−"}${num(Math.abs(p.contribution_points), 1)} pts</span></div>
+    <ul class="obs">${p.observations.map((o) => `<li class="${o.tone}"><span class="i" aria-label="${o.tone}">${icon[o.tone]}</span><span>${esc(o.text)}</span></li>`).join("")}</ul>
+  </div>`;
+}
+
+function factorList(list, sign) {
+  if (!list.length) return `<div class="hint">None</div>`;
+  return `<ul>${list.map((f) => {
+    const text = String(f.reason).replace(/\s*\([+\-−]?[\d.]+ pts\)$/, "");
+    return `<li><span>${esc(text)}</span><b style="color:${sign > 0 ? "var(--accent-ink)" : "var(--critical-ink)"}">${sign > 0 ? "+" : "−"}${num(Math.abs(f.contribution_points), 1)}</b></li>`;
+  }).join("")}</ul>`;
+}
+
+function render(r) {
+  if (r.score_bands) BANDS = r.score_bands.map((b) => ({ ...b, color: BAND_COLORS[b.label] || "var(--warning)" }));
+  const a = r.assessment, n = r.narrative, p = r.person, af = n.affordability;
+  const route = ROUTES[a.routing] || { label: a.routing, color: "var(--muted)", ico: "?" };
+  const initials = (p.full_name || "?").split(" ").map((w) => w[0]).slice(0, 2).join("");
+  const dq = a.data_quality;
+  const o = r.synthetic_outcome;
+  $("#cands").innerHTML = "";
+  showMsg("");
+  $("#report").hidden = false;
+  $("#report").innerHTML = `
+  <section class="card">
+    <div class="person">
+      <div class="avatar" aria-hidden="true">${esc(initials)}</div>
+      <div>
+        <h3>${esc(p.full_name)}</h3>
+        <div class="meta">
+          <span>ID <b>${esc(p.national_id)}</b></span>
+          <span>Phone <b>${esc(p.msisdn)}</b>${p.network ? ` (${esc(p.network)})` : ""}</span>
+          ${p.wallet ? `<span>Wallet <b>${esc(p.wallet)}</b></span>` : ""}
+        </div>
+      </div>
+      <div class="right">${esc(p.application_id)} · applied ${esc(p.application_date)}<br>
+        ${p.dataset ? `${esc(p.dataset)} set${p.split ? ` · ${esc(p.split)}` : ""}` : ""}
+        <div class="no-print" style="margin-top:8px"><button class="btn ghost" onclick="window.print()">Print report</button></div></div>
+    </div>
+    <div class="kv">
+      <div>Loan requested<b>${money(af.currency, af.requested_amount)}</b></div>
+      <div>Term<b>${num(af.term_months)} months</b></div>
+      <div>Monthly repayment<b>${money(af.currency, af.monthly_repayment)}</b></div>
+      <div>Verified monthly income<b>${money(af.currency, af.verified_monthly_income)}</b></div>
+      <div>Debt-to-income<b>${af.dti == null ? "–" : num(af.dti, 0) + "%"}</b></div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="card">
+      <div style="color:var(--muted);font-size:12.5px;font-weight:600">INTELLISCORE · ${a.score_mode === "A" ? "Mode A baseline" : "Mode B model"}</div>
+      ${a.repayment_score === null
+        ? `<div class="score-num" style="font-size:34px;margin-top:10px">Not scored</div><div class="band-label">Automated scoring stopped</div>`
+        : `<div class="score-num" style="margin-top:8px">${a.repayment_score}<small>of 850</small></div><div class="band-label">${esc(n.score_band)}</div>`}
+      ${scaleHtml(a.repayment_score)}
+      ${n.summary ? `<div class="summary">${esc(n.summary)}</div>` : ""}
+    </div>
+    <div class="card">
+      <div class="status"><span class="ico" style="background:${route.color}" aria-hidden="true">${route.ico}</span>${esc(route.label)}</div>
+      <div class="stats">
+        <div class="stat"><div>Chance of default</div><b>${a.probability_of_default == null ? "–" : num(a.probability_of_default * 100, 1) + "%"}</b></div>
+        <div class="stat"><div>Evidence confidence</div><b>${a.confidence == null ? "–" : num(a.confidence, 0) + "%"}</b></div>
+      </div>
+      <ul class="reasons">${(a.routing_reasons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="hint">A recommendation, not a decision. An officer can override it with a recorded reason.</div>
+    </div>
+  </section>
+
+  ${n.pillars.length ? `<section><h2>The five pillars<small>what this person is doing in each area</small></h2>
+    <div class="pillars">${n.pillars.map(pillarHtml).join("")}</div></section>` : ""}
+
+  ${a.repayment_score !== null ? `<section class="card"><h2>How the score was built<small>points added or removed, by area</small></h2>${contribHtml(a)}</section>
+  <section class="card"><h2>Key factors</h2><div class="factors">
+    <div><h4 style="margin:0 0 8px;font-size:13px;color:var(--text-2)">Helping the score</h4>${factorList(a.top_positive_factors, 1)}</div>
+    <div><h4 style="margin:0 0 8px;font-size:13px;color:var(--text-2)">Holding it back</h4>${factorList(a.top_negative_factors, -1)}</div>
+  </div></section>` : ""}
+
+  <section class="card"><h2>Data quality</h2><div class="dq">
+    <div><h4>Coverage</h4>Completeness <b>${num(dq.source_completeness, 0)}%</b> · freshness <b>${num(dq.source_freshness, 0)}/100</b> · conflicts <b>${num(dq.conflict_rate, 0)}%</b></div>
+    <div><h4>Sources</h4>${Object.entries(dq.source_status || {}).map(([k, v]) => `${esc(k.replace("_", " "))}: ${esc(v)}`).join(" · ") || "–"}</div>
+    <div><h4>Conflicts</h4>${dq.conflicts.length ? `<ul>${dq.conflicts.map((c) => `<li>${esc(c.detail)}</li>`).join("")}</ul>` : "None"}</div>
+    <div><h4>Notes</h4>${dq.warnings.length ? `<ul>${dq.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : "None"}</div>
+  </div></section>
+
+  ${o.known ? `<section class="card"><h2>Actual outcome<small>testing only: synthetic ground truth the scorer never sees</small></h2>
+    <div class="outcome"><span class="status" style="display:inline-flex"><span class="ico" style="background:${o.repaid_on_time ? "var(--good)" : "var(--critical)"}">${o.repaid_on_time ? "✓" : "✕"}</span>
+    ${o.repaid_on_time ? "Repaid on time" : "Fell into arrears (30+ days)"}</span>
+    <span class="hint" style="margin:0">Worst days past due: ${num(o.max_dpd)} · performance window ended ${esc(o.performance_end)}</span></div></section>` : ""}
+
+  <section class="audit">Model ${esc(a.model_version)} · training data ${esc(a.audit.training_data_version)} · calibration ${esc(a.audit.calibration_version)} ·
+    schema ${esc(a.audit.feature_schema_version)} · policy ${esc(a.audit.policy_version)} · evaluated ${esc(a.audit.evaluated_at)} · input ${esc(a.audit.input_hash)}</section>`;
+  $("#report").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Tooltip for the contribution chart.
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest("[data-tip]");
+  const tip = $("#tip");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip;
+  tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + "px";
+  tip.style.top = e.clientY + 14 + "px";
+});
+
+$("#form").addEventListener("submit", search);
+$("#cands").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) openReport(b.dataset.id); });
+$("#samples").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-name]");
+  if (!b) return;
+  $("#name").value = b.dataset.name;
+  $("#nid").value = b.dataset.nid;
+  search();
+});
+$("#modeA").onclick = () => setMode("A");
+$("#modeB").onclick = () => setMode("B");
+
+(async function init() {
+  try {
+    available = (await api("/v1/health")).modes;
+  } catch (e) {}
+  $("#modeB").disabled = !available.includes("B");
+  if (!available.includes("B")) $("#modeB").title = "Train Mode B first: python -m intelliscore.cli train";
+  mode = load("is-mode") || "B";
+  setMode(mode);
+  try {
+    const s = await api("/v1/people/samples?dataset=test&n=6");
+    $("#samples").innerHTML = `<span class="hint" style="margin:0">Try a test-set applicant:</span>` + s.map((m) =>
+      `<button class="chip" data-name="${esc(m.full_name)}" data-nid="${esc(m.national_id)}">${esc(m.full_name)}<span>${esc(m.national_id)}</span></button>`).join("");
+  } catch (e) { showMsg(e.message); }
+  if (location.hash.length > 1) openReport(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>

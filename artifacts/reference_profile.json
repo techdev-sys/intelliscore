@@ -1,0 +1,102 @@
+{
+  "version": "profile-synthetic-s7-n20000",
+  "bounds": {
+    "utility_regularity": [
+      50,
+      100
+    ],
+    "utility_continuity": [
+      25,
+      100
+    ],
+    "inflow_month_coverage": [
+      40,
+      100
+    ],
+    "income_floor_ratio": [
+      1.0,
+      6.0
+    ],
+    "utility_on_time_rate": [
+      40,
+      100
+    ],
+    "airtime_active_weeks": [
+      30,
+      95
+    ],
+    "airtime_cadence": [
+      10,
+      90
+    ],
+    "cashflow_stress_rate": [
+      0,
+      60
+    ],
+    "recent_activity_flag": [
+      0.0,
+      100.0
+    ],
+    "kyc_match_score": [
+      0.0,
+      100.0
+    ],
+    "watchlist_clear": [
+      0.0,
+      100.0
+    ],
+    "identity_conflict": [
+      0.0,
+      100.0
+    ],
+    "network_reciprocity": [
+      10,
+      80
+    ],
+    "network_reliability": [
+      50,
+      100
+    ],
+    "network_stability": [
+      0.0,
+      100.0
+    ],
+    "network_conflict_rate": [
+      0,
+      30
+    ],
+    "expense_buffer": [
+      0,
+      35
+    ],
+    "inflow_diversity": [
+      1,
+      5
+    ],
+    "macro_adjusted_buffer": [
+      -15,
+      30
+    ]
+  },
+  "medians": {
+    "utility_regularity": 91.66666666666666,
+    "utility_continuity": 100.0,
+    "inflow_month_coverage": 100.0,
+    "income_floor_ratio": 4.6775380309153896,
+    "utility_on_time_rate": 90.9090909090909,
+    "airtime_active_weeks": 88.46153846153845,
+    "airtime_cadence": 40.46140068711058,
+    "cashflow_stress_rate": 8.333333333333332,
+    "recent_activity_flag": 1.0,
+    "kyc_match_score": 97.01024999999998,
+    "watchlist_clear": 1.0,
+    "identity_conflict": 0.0,
+    "network_reciprocity": 55.55555555555556,
+    "network_reliability": 87.5,
+    "network_stability": 76.89,
+    "network_conflict_rate": 0.0,
+    "expense_buffer": 13.8385365740541,
+    "inflow_diversity": 2.0,
+    "macro_adjusted_buffer": 6.3377942461293495
+  }
+}
